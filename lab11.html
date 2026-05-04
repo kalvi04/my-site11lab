@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №11</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .lab11-wrapper {
+            padding: 30px 0;
+        }
+
+        .lab11-title {
+            text-align: center;
+            color: #1f4e79;
+            margin-bottom: 24px;
+        }
+
+        .lab11-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .lab11-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            border-left: 6px solid #1f4e79;
+            padding: 22px;
+        }
+
+        .lab11-card h3 {
+            color: #1f4e79;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .lab11-card p {
+            text-align: justify;
+            margin-bottom: 10px;
+        }
+
+        .lab11-card input,
+        .lab11-card select {
+            width: 100%;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border: 1px solid #cfd8e3;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .lab11-card button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 10px;
+            background: #1f4e79;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .lab11-card button:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .lab11-result {
+            margin-top: 14px;
+            background: #eef4fa;
+            border-radius: 10px;
+            padding: 12px;
+            min-height: 48px;
+        }
+
+        .error-message {
+            color: red;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .checkbox-group label {
+            display: block;
+            margin: 7px 0;
+        }
+
+        .lab11-wide {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 680px) {
+            .lab11-grid {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <header class="site-header">
+            <div class="container header-container">
+                <div class="header-photo header-item order-1">
+                    <img src="images/my_photo.jpg" alt="Фото Кальві Ероса">
+                </div>
+
+                <div class="header-info header-item order-2">
+                    <p>Тернопільський національний технічний університет імені Івана Пулюя</p>
+                    <p>Факультет ФІС</p>
+                    <p>Кафедра комп’ютерних наук</p>
+                    <h1>Кальві Ерос</h1>
+                    <p>Група СТ-31</p>
+                </div>
+
+                <div class="header-logo header-item order-3">
+                    <img src="images/tntu_logo.png" alt="Логотип ТНТУ">
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-menu">
+            <div class="container nav-container">
+                <a href="index.html">Головна</a>
+                <a href="biography.html">Біографія</a>
+                <a href="group.html">Моя група</a>
+                <a href="hobby.html">Хобі</a>
+                <a href="interesting.html">Цікаве</a>
+                <a href="lab9.html">Лаб 9</a>
+                <a href="lab10.html">Лаб 10</a>
+                <a class="active" href="lab11.html">Лаб 11</a>
+            </div>
+        </nav>
+
+        <main class="main-content container lab11-wrapper">
+
+            <section class="lab11-card lab11-wide">
+                <h2 class="lab11-title">Лабораторна робота №11</h2>
+                <p>
+                    На цій сторінці реалізовано приклади програмування форм та використання масивів
+                    у JavaScript. Реалізовано роботу з випадаючими списками, прапорцями,
+                    кнопками та динамічним оновленням даних.
+                </p>
+            </section>
+
+            <section class="lab11-grid">
+
+                <article class="lab11-card">
+                    <h3>1. Перевірка вибору зі списку</h3>
+                    <p>
+                        Якщо вибрано перший елемент списку, кнопка неактивна.
+                        Якщо вибрано інший елемент, кнопка стає активною.
+                    </p>
+
+                    <select id="mainList" onchange="checkMainList()">
+                        <option>Оберіть елемент</option>
+                        <option>HTML</option>
+                        <option>CSS</option>
+                        <option>JavaScript</option>
+                        <option>GitHub Pages</option>
+                        <option>API</option>
+                        <option>Форми</option>
+                        <option>Масиви</option>
+                        <option>Події</option>
+                        <option>Віджети</option>
+                        <option>Хостинг</option>
+                    </select>
+
+                    <button id="mainButton" disabled onclick="showSelectedElement()">Показати вибір</button>
+
+                    <div class="lab11-result" id="mainListResult"></div>
+                </article>
+
+                <article class="lab11-card">
+                    <h3>2. Райони та вулиці</h3>
+                    <p>
+                        При виборі району автоматично відображається список відповідних вулиць.
+                        Додано пункт «Всі райони».
+                    </p>
+
+                    <select id="regionList" onchange="showStreets(this.selectedIndex)">
+                        <option>Виберіть район</option>
+                        <option>Центральний</option>
+                        <option>Східний</option>
+                        <option>Західний</option>
+                        <option>Північний</option>
+                        <option>Південний</option>
+                        <option>Всі райони</option>
+                    </select>
+
+                    <select id="streetList" style="visibility: hidden;"></select>
+
+                    <div class="lab11-result" id="streetResult"></div>
+                </article>
+
+                <article class="lab11-card">
+                    <h3>3. Група прапорців</h3>
+                    <p>
+                        Відмітьте мінімум 5 пунктів. Якщо вибрано менше 5 прапорців,
+                        з’явиться повідомлення червоним шрифтом.
+                    </p>
+
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="flags" value="HTML" onchange="checkFlags()"> HTML</label>
+                        <label><input type="checkbox" name="flags" value="CSS" onchange="checkFlags()"> CSS</label>
+                        <label><input type="checkbox" name="flags" value="JavaScript" onchange="checkFlags()"> JavaScript</label>
+                        <label><input type="checkbox" name="flags" value="GitHub" onchange="checkFlags()"> GitHub</label>
+                        <label><input type="checkbox" name="flags" value="API" onchange="checkFlags()"> API</label>
+                        <label><input type="checkbox" name="flags" value="Форми" onchange="checkFlags()"> Форми</label>
+                        <label><input type="checkbox" name="flags" value="Масиви" onchange="checkFlags()"> Масиви</label>
+                        <label><input type="checkbox" name="flags" value="Події" onchange="checkFlags()"> Події</label>
+                        <label><input type="checkbox" name="flags" value="Хостинг" onchange="checkFlags()"> Хостинг</label>
+                        <label><input type="checkbox" name="flags" value="DOM" onchange="checkFlags()"> DOM</label>
+                    </div>
+
+                    <div class="error-message" id="flagsMessage"></div>
+                </article>
+
+                <article class="lab11-card">
+                    <h3>4. Приклад з паролем</h3>
+                    <p>
+                        Реалізація прикладу з теоретичних відомостей: перевірка довжини пароля.
+                    </p>
+
+                    <input type="password" id="pwd1" placeholder="Введіть пароль"
+                           onkeyup="editPassword('pwd1', 'passwordMessage', 8, 16)">
+
+                    <div class="lab11-result" id="passwordMessage"></div>
+                </article>
+
+                <article class="lab11-card">
+                    <h3>5. Масив товарів</h3>
+                    <p>
+                        При виборі товарів автоматично обчислюється загальна сума.
+                    </p>
+
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="goods" value="98" onchange="getTotalPrice()"> Монітор LG — 98</label>
+                        <label><input type="checkbox" name="goods" value="132" onchange="getTotalPrice()"> Монітор Samsung — 132</label>
+                        <label><input type="checkbox" name="goods" value="419" onchange="getTotalPrice()"> Монітор TFT Samsung — 419</label>
+                        <label><input type="checkbox" name="goods" value="68" onchange="getTotalPrice()"> HDD Seagate — 68</label>
+                        <label><input type="checkbox" name="goods" value="161" onchange="getTotalPrice()"> HDD Hitachi — 161</label>
+                        <label><input type="checkbox" name="goods" value="14" onchange="getTotalPrice()"> CD ROM LG — 14</label>
+                        <label><input type="checkbox" name="goods" value="16" onchange="getTotalPrice()"> CD ROM Asus — 16</label>
+                        <label><input type="checkbox" name="goods" value="32" onchange="getTotalPrice()"> DVD ROM Toshiba — 32</label>
+                    </div>
+
+                    <div class="lab11-result">Сума: <span id="price">0</span></div>
+                </article>
+
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-container">
+                <p>&copy; 2026 Кальві Ерос. Усі права захищені.</p>
+                <p>Сторінка лабораторної роботи №11 з реалізацією JavaScript-форм та масивів.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        function checkMainList() {
+            const list = document.getElementById("mainList");
+            const button = document.getElementById("mainButton");
+
+            if (list.selectedIndex === 0) {
+                button.disabled = true;
+                document.getElementById("mainListResult").innerText = "";
+            } else {
+                button.disabled = false;
+            }
+        }
+
+        function showSelectedElement() {
+            const list = document.getElementById("mainList");
+            document.getElementById("mainListResult").innerText =
+                "Вибрано елемент: " + list.options[list.selectedIndex].text;
+        }
+
+        const streetsCentral = ["Руська", "Замкова", "Шевченка", "Князя Острозького"];
+        const streetsEast = ["Лесі Українки", "Київська", "15 Квітня", "Бродівська"];
+        const streetsWest = ["Львівська", "Миру", "Лучаківського", "Текстильна"];
+        const streetsNorth = ["Злуки", "Тарнавського", "Морозенка", "Коновальця"];
+        const streetsSouth = ["Микулинецька", "Об’їзна", "Довженка", "Гайова"];
+
+        const streetsAll = [
+            null,
+            streetsCentral,
+            streetsEast,
+            streetsWest,
+            streetsNorth,
+            streetsSouth
+        ];
+
+        function showStreets(regionIndex) {
+            const streetList = document.getElementById("streetList");
+            const result = document.getElementById("streetResult");
+
+            clearSelect(streetList);
+
+            if (regionIndex === 0) {
+                streetList.style.visibility = "hidden";
+                result.innerText = "Район не вибрано.";
+                return;
+            }
+
+            let streets = [];
+
+            if (regionIndex === 6) {
+                streets = streetsCentral
+                    .concat(streetsEast, streetsWest, streetsNorth, streetsSouth)
+                    .sort();
+            } else {
+                streets = streetsAll[regionIndex].sort();
+            }
+
+            for (let i = 0; i < streets.length; i++) {
+                const option = new Option(streets[i], streets[i]);
+                streetList.add(option, i);
+            }
+
+            streetList.style.visibility = "visible";
+            result.innerText = "Список вулиць оновлено.";
+        }
+
+        function clearSelect(selectObject) {
+            while (selectObject.length) {
+                selectObject.remove(0);
+            }
+        }
+
+        function checkFlags() {
+            const flags = document.getElementsByName("flags");
+            let count = 0;
+
+            for (let i = 0; i < flags.length; i++) {
+                if (flags[i].checked) {
+                    count++;
+                }
+            }
+
+            const message = document.getElementById("flagsMessage");
+
+            if (count < 5) {
+                message.innerText = "Вибрано замало прапорців. Потрібно вибрати мінімум 5.";
+            } else {
+                message.innerText = "Вибрано достатньо прапорців.";
+                message.style.color = "green";
+            }
+
+            if (count < 5) {
+                message.style.color = "red";
+            }
+        }
+
+        function editPassword(passwordId, messageId, minLength, maxLength) {
+            const password = document.getElementById(passwordId);
+            const message = document.getElementById(messageId);
+
+            if (password.value.length < minLength) {
+                message.innerText = "Надійний пароль повинен містити не менше " + minLength + " символів";
+                message.style.color = "red";
+            } else if (password.value.length > maxLength) {
+                message.innerText = "Довжина паролю не повинна перевищувати " + maxLength + " символів";
+                message.style.color = "red";
+            } else {
+                message.innerText = "Ok";
+                message.style.color = "green";
+            }
+        }
+
+        function getTotalPrice() {
+            let sum = 0;
+            const boxes = document.getElementsByName("goods");
+
+            for (let i = 0; i < boxes.length; i++) {
+                if (boxes[i].checked) {
+                    sum += Number(boxes[i].value);
+                }
+            }
+
+            document.getElementById("price").innerText = sum;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №10</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .lab10-wrapper {
+            padding: 30px 0;
+        }
+
+        .lab10-title {
+            text-align: center;
+            color: #1f4e79;
+            margin-bottom: 24px;
+        }
+
+        .lab10-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .lab10-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            border-left: 6px solid #1f4e79;
+            padding: 22px;
+        }
+
+        .lab10-card h3 {
+            color: #1f4e79;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .lab10-card p {
+            margin: 8px 0;
+            text-align: justify;
+        }
+
+        .lab10-card input {
+            width: 100%;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border: 1px solid #cfd8e3;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .lab10-card button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 10px;
+            background: #1f4e79;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .lab10-card button:hover {
+            background: #215280;
+        }
+
+        .lab10-result {
+            margin-top: 14px;
+            background: #eef4fa;
+            border-radius: 10px;
+            padding: 12px;
+            min-height: 48px;
+        }
+
+        .lab10-image {
+            width: 100%;
+            max-width: 360px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin: 0 auto;
+            border: 3px solid #d8e0ea;
+            cursor: pointer;
+        }
+
+        #custommenu {
+            width: 260px;
+            visibility: hidden;
+            position: absolute;
+            z-index: 9999;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+            border: 2px solid #1f4e79;
+        }
+
+        .custommenu-item {
+            background-color: #eef4fa;
+            color: #1f4e79;
+            font-size: 15px;
+            font-weight: bold;
+            padding: 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #d8e0ea;
+        }
+
+        .custommenu-item:hover {
+            background-color: #1f4e79;
+            color: white;
+        }
+
+        .hover-menu a {
+            display: inline-block;
+            padding: 10px 14px;
+            background: #eef4fa;
+            color: #1f4e79;
+            border-radius: 10px;
+            margin: 5px;
+            font-weight: bold;
+            border: 2px solid transparent;
+        }
+
+        .hover-menu a:hover {
+            border: 2px solid #1f4e79;
+        }
+    </style>
+</head>
+
+<body oncontextmenu="showCustomMenu(true, event.clientX, event.clientY); return false;"
+      onclick="showCustomMenu(false, event.clientX, event.clientY);">
+
+    <div id="custommenu">
+        <div class="custommenu-item" onclick="doAction('copy')">Скопіювати текст сторінки</div>
+        <div class="custommenu-item" onclick="doAction('close')">Закрити вікно</div>
+        <div class="custommenu-item" onclick="doAction('fontIncrease')">Збільшити шрифт</div>
+        <div class="custommenu-item" onclick="doAction('fontDecrease')">Зменшити шрифт</div>
+        <div class="custommenu-item" onclick="doAction('changeBkg')">Змінити фон</div>
+    </div>
+
+    <div class="page-wrapper">
+
+        <header class="site-header">
+            <div class="container header-container">
+                <div class="header-photo header-item order-1">
+                    <img src="images/my_photo.jpg" alt="Фото Кальві Ероса">
+                </div>
+
+                <div class="header-info header-item order-2">
+                    <p>Тернопільський національний технічний університет імені Івана Пулюя</p>
+                    <p>Факультет ФІС</p>
+                    <p>Кафедра комп’ютерних наук</p>
+                    <h1>Кальві Ерос</h1>
+                    <p>Група СТ-31</p>
+                </div>
+
+                <div class="header-logo header-item order-3">
+                    <img src="images/tntu_logo.png" alt="Логотип ТНТУ">
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-menu">
+            <div class="container nav-container">
+                <a href="index.html">Головна</a>
+                <a href="biography.html">Біографія</a>
+                <a href="group.html">Моя група</a>
+                <a href="hobby.html">Хобі</a>
+                <a href="interesting.html">Цікаве</a>
+                <a href="lab9.html">Лаб 9</a>
+                <a class="active" href="lab10.html">Лаб 10</a>
+<a href="lab11.html">Лаб 11</a>
+            </div>
+        </nav>
+
+        <main class="main-content container lab10-wrapper">
+
+            <section class="lab10-card">
+                <h2 class="lab10-title">Лабораторна робота №10</h2>
+                <p>
+                    На цій сторінці реалізовано приклади використання подій JavaScript.
+                    Використано події наведення миші, натискання клавіш, натискання правої кнопки миші,
+                    а також власне контекстне меню користувача.
+                </p>
+            </section>
+
+            <section class="lab10-grid">
+
+                <article class="lab10-card">
+                    <h3>1. Підміна зображення при наведенні</h3>
+                    <p>Наведіть курсор на зображення, щоб воно змінилося.</p>
+
+                    <img class="lab10-image"
+                         src="images/my_photo.jpg"
+                         alt="Зображення"
+                         onmouseover="this.src='images/tntu_logo.png'"
+                         onmouseout="this.src='images/my_photo.jpg'">
+                </article>
+
+                <article class="lab10-card">
+                    <h3>2. Ввід тільки цифр</h3>
+                    <p>У це поле можна вводити тільки десяткові цифри.</p>
+
+                    <input type="text"
+                           placeholder="Введіть тільки цифри"
+                           onkeypress="return checkSymbol(event.keyCode);">
+
+                    <div class="lab10-result">
+                        Якщо натиснути букву, вона не буде введена у поле.
+                    </div>
+                </article>
+
+                <article class="lab10-card">
+                    <h3>3. Власне меню користувача</h3>
+                    <p>
+                        Натисніть правою кнопкою миші в будь-якому місці сторінки.
+                        Замість стандартного меню з’явиться власне меню користувача.
+                    </p>
+
+                    <div class="lab10-result">
+                        У меню доступні команди: копіювання тексту, збільшення шрифту,
+                        зменшення шрифту та зміна фону сторінки.
+                    </div>
+                </article>
+
+                <article class="lab10-card">
+                    <h3>4. Меню з рамкою при наведенні</h3>
+                    <p>Наведіть мишу на пункт меню — навколо нього з’явиться рамка.</p>
+
+                    <div class="hover-menu">
+                        <a href="#">Пункт 1</a>
+                        <a href="#">Пункт 2</a>
+                        <a href="#">Пункт 3</a>
+                    </div>
+                </article>
+
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-container">
+                <p>&copy; 2026 Кальві Ерос. Усі права захищені.</p>
+                <p>Сторінка лабораторної роботи №10 з реалізацією подій JavaScript.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        let currentFontSize = 16;
+        let backgroundIndex = 0;
+
+        const backgrounds = [
+            "#f4f6fa",
+            "#eef4fa",
+            "#fff7e6",
+            "#e8f5e9",
+            "#fce4ec"
+        ];
+
+        function checkSymbol(kc) {
+            if (kc < 48 || kc > 57) {
+                return false;
+            }
+            return true;
+        }
+
+        function showCustomMenu(sign, x, y) {
+            const cm = document.getElementById("custommenu");
+
+            if (sign) {
+                cm.style.visibility = "visible";
+            } else {
+                cm.style.visibility = "hidden";
+            }
+
+            cm.style.left = x + "px";
+            cm.style.top = y + "px";
+        }
+
+        function doAction(actionType) {
+            switch (actionType) {
+                case "copy":
+                    navigator.clipboard.writeText(document.body.innerText);
+                    alert("Текст сторінки скопійовано.");
+                    break;
+
+                case "close":
+                    alert("Закриття сторінки може бути заблоковане браузером.");
+                    window.close();
+                    break;
+
+                case "fontIncrease":
+                    currentFontSize += 2;
+                    document.body.style.fontSize = currentFontSize + "px";
+                    break;
+
+                case "fontDecrease":
+                    currentFontSize -= 2;
+                    if (currentFontSize < 10) {
+                        currentFontSize = 10;
+                    }
+                    document.body.style.fontSize = currentFontSize + "px";
+                    break;
+
+                case "changeBkg":
+                    backgroundIndex++;
+                    if (backgroundIndex >= backgrounds.length) {
+                        backgroundIndex = 0;
+                    }
+                    document.body.style.backgroundColor = backgrounds[backgroundIndex];
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №9</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .lab9-wrapper {
+            padding: 30px 0;
+        }
+
+        .lab9-title {
+            text-align: center;
+            color: #1f4e79;
+            margin-bottom: 24px;
+        }
+
+        .lab9-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .lab9-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            border-left: 6px solid #1f4e79;
+            padding: 22px;
+        }
+
+        .lab9-card h3 {
+            color: #1f4e79;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .lab9-card p {
+            margin: 8px 0;
+        }
+
+        .lab9-card input {
+            width: 100%;
+            padding: 10px 12px;
+            margin: 8px 0;
+            border: 1px solid #cfd8e3;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .lab9-card button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 11px 14px;
+            border: none;
+            border-radius: 10px;
+            background: #1f4e79;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .lab9-card button:hover {
+            background: #215280;
+            transform: translateY(-1px);
+        }
+
+        .lab9-result {
+            margin-top: 14px;
+            background: #eef4fa;
+            border-radius: 10px;
+            padding: 12px;
+            min-height: 48px;
+            white-space: pre-line;
+        }
+
+        .lab9-wide {
+            grid-column: 1 / -1;
+        }
+
+        .two-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 680px) {
+            .lab9-grid,
+            .two-inputs {
+                display: flex;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <header class="site-header">
+            <div class="container header-container">
+                <div class="header-photo header-item order-1">
+                    <img src="images/my_photo.jpg" alt="Фото Кальві Ероса">
+                </div>
+
+                <div class="header-info header-item order-2">
+                    <p>Тернопільський національний технічний університет імені Івана Пулюя</p>
+                    <p>Факультет ФІС</p>
+                    <p>Кафедра комп’ютерних наук</p>
+                    <h1>Кальві Ерос</h1>
+                    <p>Група СТ-31</p>
+                </div>
+
+                <div class="header-logo header-item order-3">
+                    <img src="images/tntu_logo.png" alt="Логотип ТНТУ">
+                </div>
+            </div>
+        </header>
+
+        <nav class="nav-menu">
+            <div class="container nav-container">
+                <a href="index.html">Головна</a>
+                <a href="biography.html">Біографія</a>
+                <a href="group.html">Моя група</a>
+                <a href="hobby.html">Хобі</a>
+                <a href="interesting.html">Цікаве</a>
+                <a class="active" href="lab9.html">Лаб 9</a>
+<a href="lab10.html">Лаб 10</a>
+<a href="lab11.html">Лаб 11</a>
+            </div>
+        </nav>
+
+        <main class="main-content container lab9-wrapper">
+            <section class="lab9-card lab9-wide">
+                <h2 class="lab9-title">Лабораторна робота №9</h2>
+                <p>
+                    На цій сторінці реалізовано всі завдання з JavaScript, пов’язані з
+                    рядками, датою, числами та математичними функціями.
+                </p>
+            </section>
+
+            <section class="lab9-grid">
+
+                <article class="lab9-card">
+                    <h3>1. Приклад 1 — натуральне число</h3>
+                    <input type="text" id="naturalInput" placeholder="Введи рядок">
+                    <button onclick="checkNaturalNumber()">Перевірити</button>
+                    <div class="lab9-result" id="naturalResult"></div>
+                </article>
+
+                <article class="lab9-card">
+                    <h3>2. Перевірка дійсного числа</h3>
+                    <input type="text" id="realInput" placeholder="Наприклад: 12.5 або 12,5">
+                    <button onclick="checkRealNumber()">Перевірити</button>
+                    <div class="lab9-result" id="realResult"></div>
+                </article>
+
+                <article class="lab9-card">
+                    <h3>3. Видалення послідовних пробілів</h3>
+                    <input type="text" id="spaceInput" placeholder="Введи текст з пробілами">
+                    <button onclick="removeExtraSpaces()">Обробити</button>
+                    <div class="lab9-result" id="spaceResult"></div>
+                </article>
+
+                <article class="lab9-card">
+                    <h3>4. Перевірка email</h3>
+                    <input type="text" id="emailInput" placeholder="example@gmail.com">
+                    <button onclick="validateEmail()">Перевірити</button>
+                    <div class="lab9-result" id="emailResult"></div>
+                </article>
+
+                <article class="lab9-card">
+                    <h3>5. Поточна дата і час</h3>
+                    <button onclick="showCurrentDateTime()">Показати</button>
+                    <div class="lab9-result" id="dateTimeResult"></div>
+                </article>
+
+                <article class="lab9-card">
+                    <h3>6. День тижня народження</h3>
+                    <input type="date" id="birthDate1">
+                    <button onclick="showBirthWeekday()">Показати день тижня</button>
+                    <div class="lab9-result" id="birthWeekdayResult"></div>
+                </article>
+
+                <article class="lab9-card">
+                    <h3>7. День тижня 10, 12, 25, 38 років тому</h3>
+                    <input type="date" id="birthDate2">
+                    <button onclick="showPastBirthdays()">Показати</button>
+                    <div class="lab9-result" id="pastBirthdaysResult"></div>
+                </article>
+
+                <article class="lab9-card">
+                    <h3>8. День народження через 3 роки</h3>
+                    <input type="date" id="birthDate3">
+                    <button onclick="showFutureBirthday()">Показати</button>
+                    <div class="lab9-result" id="futureBirthdayResult"></div>
+                </article>
+
+                <article class="lab9-card">
+                    <h3>9. Інтервал між двома моментами часу</h3>
+                    <div class="two-inputs">
+                        <input type="number" id="h1" placeholder="Години 1" min="0" max="23">
+                        <input type="number" id="m1" placeholder="Хвилини 1" min="0" max="59">
+                    </div>
+                    <div class="two-inputs">
+                        <input type="number" id="h2" placeholder="Години 2" min="0" max="23">
+                        <input type="number" id="m2" placeholder="Хвилини 2" min="0" max="59">
+                    </div>
+                    <button onclick="calculateTimeInterval()">Порахувати</button>
+                    <div class="lab9-result" id="timeIntervalResult"></div>
+                </article>
+
+                <article class="lab9-card">
+                    <h3>10. Чи є вміст поля числом</h3>
+                    <input type="text" id="isNumberInput" placeholder="Введи значення">
+                    <button onclick="checkIsNumber()">Перевірити</button>
+                    <div class="lab9-result" id="isNumberResult"></div>
+                </article>
+
+                <article class="lab9-card">
+                    <h3>11. Число з дня, місяця і року народження</h3>
+                    <input type="date" id="birthDate4">
+                    <button onclick="showNumberSystems()">Показати</button>
+                    <div class="lab9-result" id="numberSystemsResult"></div>
+                </article>
+
+                <article class="lab9-card">
+                    <h3>12. Довжина гіпотенузи</h3>
+                    <div class="two-inputs">
+                        <input type="number" id="catet1" placeholder="Катет 1" step="any">
+                        <input type="number" id="catet2" placeholder="Катет 2" step="any">
+                    </div>
+                    <button onclick="calculateHypotenuse()">Обчислити</button>
+                    <div class="lab9-result" id="hypotenuseResult"></div>
+                </article>
+
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container footer-container">
+                <p>&copy; 2026 Кальві Ерос. Усі права захищені.</p>
+                <p>Сторінка лабораторної роботи №9 з реалізацією JavaScript-функцій.</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const weekdayNames = [
+            "Неділя", "Понеділок", "Вівторок",
+            "Середа", "Четвер", "П’ятниця", "Субота"
+        ];
+
+        function checkNaturalNumber() {
+            const str = document.getElementById("naturalInput").value.trim();
+
+            if (str.length === 0) {
+                document.getElementById("naturalResult").innerText = "Введи значення.";
+                return;
+            }
+
+            for (let i = 0; i < str.length; i++) {
+                const code = str.charCodeAt(i);
+                if (code < 48 || code > 57) {
+                    document.getElementById("naturalResult").innerText = "Це не натуральне число.";
+                    return;
+                }
+            }
+
+            document.getElementById("naturalResult").innerText = "Це натуральне число.";
+        }
+
+        function checkRealNumber() {
+            const str = document.getElementById("realInput").value.trim();
+
+            if (str.length === 0) {
+                document.getElementById("realResult").innerText = "Введи значення.";
+                return;
+            }
+
+            let dots = 0;
+            let commas = 0;
+
+            for (let i = 0; i < str.length; i++) {
+                const ch = str.charAt(i);
+                const code = str.charCodeAt(i);
+
+                if (ch === ".") {
+                    dots++;
+                    continue;
+                }
+
+                if (ch === ",") {
+                    commas++;
+                    continue;
+                }
+
+                if (code < 48 || code > 57) {
+                    document.getElementById("realResult").innerText = "Це не дійсне число.";
+                    return;
+                }
+            }
+
+            if (dots > 1 || commas > 1 || (dots === 1 && commas === 1)) {
+                document.getElementById("realResult").innerText = "Це не дійсне число.";
+                return;
+            }
+
+            if (str === "." || str === ",") {
+                document.getElementById("realResult").innerText = "Це не дійсне число.";
+                return;
+            }
+
+            document.getElementById("realResult").innerText = "Це дійсне число.";
+        }
+
+        function removeExtraSpaces() {
+            const text = document.getElementById("spaceInput").value;
+            const cleaned = text.replace(/\s+/g, " ").trim();
+
+            document.getElementById("spaceResult").innerText =
+                "Результат: " + cleaned;
+        }
+
+        function validateEmail() {
+            const str = document.getElementById("emailInput").value.trim();
+
+            if (str.indexOf("@") === -1) {
+                document.getElementById("emailResult").innerText = "E-mail задано неправильно.";
+                return;
+            }
+
+            if (str.indexOf("@") !== str.lastIndexOf("@")) {
+                document.getElementById("emailResult").innerText = "E-mail задано неправильно.";
+                return;
+            }
+
+            if (str.charAt(0) === "@" || str.charAt(str.length - 1) === "@") {
+                document.getElementById("emailResult").innerText = "E-mail задано неправильно.";
+                return;
+            }
+
+            const atIndex = str.indexOf("@");
+            const dotIndex = str.lastIndexOf(".");
+
+            if (dotIndex === -1) {
+                document.getElementById("emailResult").innerText = "E-mail задано неправильно.";
+                return;
+            }
+
+            if (dotIndex < atIndex) {
+                document.getElementById("emailResult").innerText = "E-mail задано неправильно.";
+                return;
+            }
+
+            if (dotIndex - atIndex <= 1) {
+                document.getElementById("emailResult").innerText = "E-mail задано неправильно.";
+                return;
+            }
+
+            if (dotIndex === str.length - 1) {
+                document.getElementById("emailResult").innerText = "E-mail задано неправильно.";
+                return;
+            }
+
+            document.getElementById("emailResult").innerText = "E-mail введено правильно.";
+        }
+
+        function showCurrentDateTime() {
+            const d = new Date();
+            const day = d.getDate();
+            const month = d.getMonth() + 1;
+            const year = d.getFullYear();
+            const hours = String(d.getHours()).padStart(2, "0");
+            const minutes = String(d.getMinutes()).padStart(2, "0");
+
+            const text = `Сьогодні ${day}/${month}/${year} ${hours}:${minutes}`;
+            document.getElementById("dateTimeResult").innerText = text;
+            alert(text);
+        }
+
+        function showBirthWeekday() {
+            const value = document.getElementById("birthDate1").value;
+
+            if (!value) {
+                document.getElementById("birthWeekdayResult").innerText = "Оберіть дату народження.";
+                return;
+            }
+
+            const d = new Date(value);
+            const weekday = weekdayNames[d.getDay()];
+            const text = "День тижня вашого народження: " + weekday;
+
+            document.getElementById("birthWeekdayResult").innerText = text;
+            alert(text);
+        }
+
+        function showPastBirthdays() {
+            const value = document.getElementById("birthDate2").value;
+
+            if (!value) {
+                document.getElementById("pastBirthdaysResult").innerText = "Оберіть дату народження.";
+                return;
+            }
+
+            const birth = new Date(value);
+            const years = [10, 12, 25, 38];
+            let result = "";
+
+            for (let i = 0; i < years.length; i++) {
+                const newDate = new Date(birth);
+                newDate.setFullYear(birth.getFullYear() - years[i]);
+
+                const text = `${years[i]} років тому: ${newDate.getDate()}.${newDate.getMonth() + 1}.${newDate.getFullYear()} — ${weekdayNames[newDate.getDay()]}`;
+                result += text + "\n";
+                alert(text);
+            }
+
+            document.getElementById("pastBirthdaysResult").innerText = result;
+        }
+
+        function showFutureBirthday() {
+            const value = document.getElementById("birthDate3").value;
+
+            if (!value) {
+                document.getElementById("futureBirthdayResult").innerText = "Оберіть дату народження.";
+                return;
+            }
+
+            const birth = new Date(value);
+            const future = new Date(birth);
+            future.setFullYear(birth.getFullYear() + 3);
+
+            const text = `Через 3 роки: ${future.getDate()}.${future.getMonth() + 1}.${future.getFullYear()} — ${weekdayNames[future.getDay()]}`;
+
+            document.getElementById("futureBirthdayResult").innerText = text;
+            alert(text);
+        }
+
+        function calculateTimeInterval() {
+            const h1 = Number(document.getElementById("h1").value);
+            const m1 = Number(document.getElementById("m1").value);
+            const h2 = Number(document.getElementById("h2").value);
+            const m2 = Number(document.getElementById("m2").value);
+
+            if (
+                isNaN(h1) || isNaN(m1) || isNaN(h2) || isNaN(m2) ||
+                h1 < 0 || h1 > 23 || h2 < 0 || h2 > 23 ||
+                m1 < 0 || m1 > 59 || m2 < 0 || m2 > 59
+            ) {
+                document.getElementById("timeIntervalResult").innerText = "Введи коректний час.";
+                return;
+            }
+
+            const total1 = h1 * 60 + m1;
+            const total2 = h2 * 60 + m2;
+            const diff = Math.abs(total2 - total1);
+
+            const hours = Math.floor(diff / 60);
+            const minutes = diff % 60;
+
+            document.getElementById("timeIntervalResult").innerText =
+                `Інтервал: ${hours} год. ${minutes} хв.`;
+        }
+
+        function checkIsNumber() {
+            const value = document.getElementById("isNumberInput").value.trim();
+
+            if (value === "") {
+                document.getElementById("isNumberResult").innerText = "Поле порожнє.";
+                return;
+            }
+
+            const normalized = value.replace(",", ".");
+
+            if (isNaN(normalized)) {
+                document.getElementById("isNumberResult").innerText = "Вміст поля не є числом.";
+            } else {
+                document.getElementById("isNumberResult").innerText = "Вміст поля є числом.";
+            }
+        }
+
+        function showNumberSystems() {
+            const value = document.getElementById("birthDate4").value;
+
+            if (!value) {
+                document.getElementById("numberSystemsResult").innerText = "Оберіть дату народження.";
+                return;
+            }
+
+            const d = new Date(value);
+            const number = d.getDate() + (d.getMonth() + 1) + d.getFullYear();
+
+            const text =
+                `Сума: ${number}\n` +
+                `Десяткова: ${number.toString(10)}\n` +
+                `Двійкова: ${number.toString(2)}\n` +
+                `Шістнадцяткова: ${number.toString(16)}`;
+
+            document.getElementById("numberSystemsResult").innerText = text;
+            alert(text);
+        }
+
+        function calculateHypotenuse() {
+            const a = Number(document.getElementById("catet1").value);
+            const b = Number(document.getElementById("catet2").value);
+
+            if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+                document.getElementById("hypotenuseResult").innerText = "Введи коректні значення катетів.";
+                return;
+            }
+
+            const c = Math.sqrt(Math.pow(a, 2) + Math.pow(b, 2));
+
+            document.getElementById("hypotenuseResult").innerText =
+                "Гіпотенуза: " + c.toFixed(2);
+        }
+    </script>
+</body>
+</html>
